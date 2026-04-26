@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja Online - Vendas</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Logo">🛍️ Minha Loja</div>
+      <nav class="nav" aria-label="navegação principal">
+        <a href="#home" data-i18n="nav.home">Início</a>
+        <a href="#produtos" data-i18n="nav.products">Produtos</a>
+        <a href="checkout.html" data-i18n="nav.checkout">Finalizar</a>
+      </nav>
+      <div class="actions">
+        <button id="langBtn" class="lang-btn" aria-label="Trocar idioma" title="Trocar idioma">PT</button>
+        <div class="cart-icon" id="cartBtn" aria-label="Carrinho" title="Carrinho">
+          🧺 <span id="cartCount" class="badge">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="home" class="container">
+    <section class="hero">
+      <h1 data-i18n="hero.title">Bem-vindo à nossa loja</h1>
+      <p data-i18n="hero.subtitle">Produtos de qualidade com entrega rápida.</p>
+    </section>
+
+    <section class="filters" aria-label="Filtrar por categoria">
+      <input type="text" id="search" placeholder="🔎 " data-i18n="search" />
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section id="produtos" class="grid" aria-label="Lista de produtos">
+      <!-- Cards de produtos serão renderizados aqui -->
+    </section>
+  </main>
+
+  <!-- Carrinho (painel simples) -->
+  <aside id="cartPanel" class="cart-panel" aria-label="Carrinho" hidden>
+    <div class="cart-header">
+      <strong data-i18n="cart.title">Carrinho</strong>
+      <button id="closeCart" aria-label="Fechar carrinho">✖</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+    <a href="checkout.html" class="btn-primary" id="checkoutBtn" aria-label="Finalizar compra">Finalizar compra</a>
+  </aside>
+
+  <footer class="site-footer container">
+    <p>© 2026 Minha Loja. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
