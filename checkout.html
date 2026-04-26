@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - Minha Loja</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Logo">🛍️ Minha Loja</div>
+      <nav class="nav" aria-label="navegação principal">
+        <a href="index.html" data-i18n="nav.home">Início</a>
+        <a href="index.html" data-i18n="nav.products">Produtos</a>
+        <a href="checkout.html" data-i18n="nav.checkout">Finalizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:20px 0;">
+    <h2>Finalizar compra</h2>
+    <form id="checkoutForm" class="checkout-form" onsubmit="return false;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <input type="text" placeholder="Nome completo" required style="padding:10px;"/>
+        <input type="email" placeholder="Email" required style="padding:10px;"/>
+      </div>
+      <input type="text" placeholder="Endereço de entrega" required style="width:100%; padding:10px; margin-top:8px;"/>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:8px;">
+        <input type="text" placeholder="Cidade" required style="padding:10px;"/>
+        <input type="text" placeholder="CEP" required style="padding:10px;"/>
+      </div>
+      <div style="margin-top:12px;">
+        <label>
+          <input type="radio" name="method" value="credito" checked> Cartão de crédito
+        </label>
+        <label style="margin-left:16px;">
+          <input type="radio" name="method" value="boleto"> Boleto
+        </label>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" id="payBtn">Pagar (simulado)</button>
+    </form>
+
+    <section id="summary" style="margin-top:20px;">
+      <h3>Resumo do pedido</h3>
+      <div id="summaryItems"></div>
+      <p id="summaryTotal" style="font-weight:700; font-size:1.1rem;"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© 2026 Minha Loja. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Carregar itens do carrinho do localStorage para o resumo
+    document.addEventListener('DOMContentLoaded', () => {
+      // Simples: assume carrinho já existe
+      // Você pode reusar CART e renderizar resumo
+      const sum = CARTTotal();
+      document.getElementById('summaryTotal').textContent = `Total do pedido: R$ ${sum.toFixed(2)}`;
+
+      const summaryEl = document.getElementById('summaryItems');
+      CART.forEach(it => {
+        const p = findProduct(it.id);
+        const row = document.createElement('div');
+        row.textContent = `${p.name} × ${it.qty} - R$ ${(p.price * it.qty).toFixed(2)}`;
+        summaryEl.appendChild(row);
+      });
+    });
+
+    function CARTTotal() {
+      // usar variáveis globais CART/produtos
+      return CART.reduce((acc, it) => {
+        const p = findProduct(it.id);
+        return acc + p.price * it.qty;
+      }, 0);
+    }
+  </script>
+</body>
+</html>
